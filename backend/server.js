@@ -148,6 +148,7 @@ function initSampleData() {
     name: '高筋面粉',
     quantity: 500,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=high%20protein%20wheat%20flour%20in%20a%20bag%2C%20food%20ingredient%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -157,6 +158,7 @@ function initSampleData() {
     name: '黄豆',
     quantity: 300,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=yellow%20soybeans%20in%20a%20pile%2C%20whole%20soy%20beans%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -166,6 +168,7 @@ function initSampleData() {
     name: '红豆',
     quantity: 150,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=red%20adzuki%20beans%20in%20a%20pile%2C%20whole%20red%20beans%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -175,6 +178,7 @@ function initSampleData() {
     name: '红枣',
     quantity: 100,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dried%20red%20jujube%20dates%2C%20chinese%20red%20dates%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -184,6 +188,7 @@ function initSampleData() {
     name: '白砂糖',
     quantity: 200,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=white%20granulated%20sugar%20crystals%2C%20refined%20sugar%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -193,6 +198,7 @@ function initSampleData() {
     name: '酵母',
     quantity: 50,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dried%20baker%27s%20yeast%20granules%2C%20yeast%20for%20baking%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -202,6 +208,7 @@ function initSampleData() {
     name: '食用油',
     quantity: 80,
     unit: 'L',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cooking%20oil%20in%20a%20clear%20bottle%2C%20vegetable%20oil%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -212,6 +219,7 @@ function initSampleData() {
     name: '特精面粉',
     quantity: 400,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=premium%20refined%20wheat%20flour%2C%20fine%20white%20flour%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -221,6 +229,7 @@ function initSampleData() {
     name: '新鲜猪肉',
     quantity: 200,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fresh%20raw%20pork%20meat%2C%20lean%20pork%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -230,6 +239,7 @@ function initSampleData() {
     name: '黑芝麻',
     quantity: 80,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=black%20sesame%20seeds%20in%20a%20pile%2C%20whole%20black%20sesame%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -239,6 +249,7 @@ function initSampleData() {
     name: '花生',
     quantity: 60,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=raw%20peanuts%20in%20shell%20or%20shelled%2C%20groundnuts%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -248,6 +259,7 @@ function initSampleData() {
     name: '葱姜蒜',
     quantity: 50,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fresh%20green%20onion%20ginger%20garlic%2C%20chinese%20cooking%20ingredients%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -258,6 +270,7 @@ function initSampleData() {
     name: '有机面粉',
     quantity: 600,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=organic%20wheat%20flour%20in%20eco%20packaging%2C%20natural%20flour%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -267,6 +280,7 @@ function initSampleData() {
     name: '有机黄豆',
     quantity: 400,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=organic%20yellow%20soybeans%2C%20natural%20soy%20beans%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -276,6 +290,7 @@ function initSampleData() {
     name: '绿豆',
     quantity: 250,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=green%20mung%20beans%20in%20a%20pile%2C%20whole%20green%20beans%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -285,6 +300,7 @@ function initSampleData() {
     name: '紫薯',
     quantity: 180,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fresh%20purple%20sweet%20potatoes%2C%20violet%20yam%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -294,6 +310,7 @@ function initSampleData() {
     name: '有机白砂糖',
     quantity: 150,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=organic%20white%20sugar%20crystals%2C%20natural%20cane%20sugar%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -303,6 +320,7 @@ function initSampleData() {
     name: '天然酵母',
     quantity: 40,
     unit: 'kg',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=natural%20sourdough%20yeast%20starter%2C%20wild%20yeast%2C%20white%20background&image_size=square',
     createdAt: new Date().toISOString()
   });
 
@@ -596,7 +614,7 @@ app.get('/api/producers/:id/materials', (req, res) => {
 
 // 创建材料
 app.post('/api/materials', (req, res) => {
-  const { producerId, name, quantity, unit } = req.body;
+  const { producerId, name, quantity, unit, image } = req.body;
   
   const newMaterial = {
     id: 'mat' + Date.now(),
@@ -604,6 +622,7 @@ app.post('/api/materials', (req, res) => {
     name,
     quantity,
     unit,
+    image: image || '',
     createdAt: new Date().toISOString()
   };
   
@@ -619,7 +638,7 @@ app.post('/api/materials', (req, res) => {
 // 更新材料
 app.put('/api/materials/:id', (req, res) => {
   const { id } = req.params;
-  const { name, quantity, unit } = req.body;
+  const { name, quantity, unit, image } = req.body;
   
   const materialIndex = materials.findIndex(m => m.id === id);
   if (materialIndex === -1) {
@@ -630,7 +649,8 @@ app.put('/api/materials/:id', (req, res) => {
     ...materials[materialIndex],
     name: name || materials[materialIndex].name,
     quantity: quantity !== undefined ? quantity : materials[materialIndex].quantity,
-    unit: unit || materials[materialIndex].unit
+    unit: unit || materials[materialIndex].unit,
+    image: image !== undefined ? image : materials[materialIndex].image
   };
   
   res.json({ 

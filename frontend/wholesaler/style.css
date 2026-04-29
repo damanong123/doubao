@@ -119,6 +119,71 @@ body {
     width: 100%;
 }
 
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid #28a745;
+    color: #28a745;
+}
+
+.btn-outline:hover {
+    background-color: #28a745;
+    color: #fff;
+}
+
+/* 角色头部样式 */
+.role-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.role-icon {
+    font-size: 64px;
+    margin-bottom: 10px;
+}
+
+.role-header h1 {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.role-header p {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* 认证链接样式 */
+.auth-links {
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.auth-links p {
+    color: #6c757d;
+}
+
+/* 角色切换样式 */
+.role-switch {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+    text-align: center;
+}
+
+.role-switch p {
+    color: #6c757d;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.switch-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
 /* 链接样式 */
 a {
     color: #28a745;

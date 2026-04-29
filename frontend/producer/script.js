@@ -320,7 +320,17 @@ async function loadMaterials() {
             // 填充数据
             data.materials.forEach(material => {
                 const row = document.createElement('tr');
+                
+                // 构建图片显示HTML
+                let imageHtml = '';
+                if (material.image) {
+                    imageHtml = `<img src="${material.image}" alt="${material.name}" class="material-image" onerror="this.parentElement.innerHTML='<div class=\\'material-image-placeholder\\'>📷</div>'">`;
+                } else {
+                    imageHtml = `<div class="material-image-placeholder">📷</div>`;
+                }
+                
                 row.innerHTML = `
+                    <td>${imageHtml}</td>
                     <td>${material.name}</td>
                     <td>${material.quantity}</td>
                     <td>${material.unit}</td>
@@ -437,6 +447,14 @@ function openMaterialModal(material = null) {
     const materialNameInput = document.getElementById('materialName');
     const materialQuantityInput = document.getElementById('materialQuantity');
     const materialUnitInput = document.getElementById('materialUnit');
+    const materialImageInput = document.getElementById('materialImage');
+    const imagePreviewGroup = document.getElementById('imagePreviewGroup');
+    const imagePreview = document.getElementById('imagePreview');
+    
+    // 重置图片预览
+    if (imagePreviewGroup) {
+        imagePreviewGroup.style.display = 'none';
+    }
     
     if (material) {
         // 编辑模式
@@ -445,6 +463,17 @@ function openMaterialModal(material = null) {
         materialNameInput.value = material.name;
         materialQuantityInput.value = material.quantity;
         materialUnitInput.value = material.unit;
+        
+        // 设置图片URL
+        if (materialImageInput) {
+            materialImageInput.value = material.image || '';
+        }
+        
+        // 如果有图片，显示预览
+        if (material.image && imagePreviewGroup && imagePreview) {
+            imagePreview.src = material.image;
+            imagePreviewGroup.style.display = 'block';
+        }
     } else {
         // 添加模式
         modalTitle.textContent = '添加材料';
@@ -452,10 +481,65 @@ function openMaterialModal(material = null) {
         materialNameInput.value = '';
         materialQuantityInput.value = '';
         materialUnitInput.value = '';
+        
+        if (materialImageInput) {
+            materialImageInput.value = '';
+        }
+    }
+    
+    // 添加图片预览事件监听器
+    if (materialImageInput) {
+        materialImageInput.removeEventListener('input', handleImagePreview);
+        materialImageInput.addEventListener('input', handleImagePreview);
+    }
+    
+    // 添加移除图片按钮事件监听器
+    const removeImageBtn = document.getElementById('removeImageBtn');
+    if (removeImageBtn) {
+        removeImageBtn.removeEventListener('click', handleRemoveImage);
+        removeImageBtn.addEventListener('click', handleRemoveImage);
     }
     
     if (materialModal) {
         materialModal.style.display = 'block';
+    }
+}
+
+// 处理图片预览
+function handleImagePreview(e) {
+    const imageUrl = e.target.value;
+    const imagePreviewGroup = document.getElementById('imagePreviewGroup');
+    const imagePreview = document.getElementById('imagePreview');
+    
+    if (imageUrl && imagePreviewGroup && imagePreview) {
+        // 测试图片是否可以加载
+        const testImage = new Image();
+        testImage.onload = function() {
+            imagePreview.src = imageUrl;
+            imagePreviewGroup.style.display = 'block';
+        };
+        testImage.onerror = function() {
+            // 图片加载失败，仍然显示预览区域，但显示错误提示
+            imagePreview.src = imageUrl;
+            imagePreviewGroup.style.display = 'block';
+        };
+        testImage.src = imageUrl;
+    } else if (imagePreviewGroup) {
+        imagePreviewGroup.style.display = 'none';
+    }
+}
+
+// 处理移除图片
+function handleRemoveImage() {
+    const materialImageInput = document.getElementById('materialImage');
+    const imagePreviewGroup = document.getElementById('imagePreviewGroup');
+    
+    if (materialImageInput) {
+        materialImageInput.value = '';
+    }
+    
+    if (imagePreviewGroup) {
+        imagePreviewGroup.style.display = 'none';
     }
 }
 
@@ -523,6 +607,7 @@ async function handleMaterialSubmit(e) {
     const name = document.getElementById('materialName').value;
     const quantity = parseInt(document.getElementById('materialQuantity').value);
     const unit = document.getElementById('materialUnit').value;
+    const image = document.getElementById('materialImage') ? document.getElementById('materialImage').value : '';
     
     try {
         let response;
@@ -534,7 +619,7 @@ async function handleMaterialSubmit(e) {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ name, quantity, unit })
+                body: JSON.stringify({ name, quantity, unit, image })
             });
         } else {
             // 创建材料
@@ -543,7 +628,7 @@ async function handleMaterialSubmit(e) {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ producerId, name, quantity, unit })
+                body: JSON.stringify({ producerId, name, quantity, unit, image })
             });
         }
         

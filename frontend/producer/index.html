@@ -70,6 +70,7 @@
                     <table class="data-table">
                         <thead>
                             <tr>
+                                <th>图片</th>
                                 <th>材料名称</th>
                                 <th>数量</th>
                                 <th>单位</th>
@@ -159,6 +160,18 @@
                 <div class="form-group">
                     <label for="materialUnit">单位：</label>
                     <input type="text" id="materialUnit" name="materialUnit" required>
+                </div>
+                <div class="form-group">
+                    <label for="materialImage">图片URL：</label>
+                    <input type="url" id="materialImage" name="materialImage" placeholder="请输入图片URL（可选）">
+                    <small style="color: #6c757d;">输入图片URL可以让材料更直观地展示</small>
+                </div>
+                <div class="form-group" id="imagePreviewGroup" style="display: none;">
+                    <label>图片预览：</label>
+                    <div class="image-preview-container">
+                        <img id="imagePreview" src="" alt="图片预览" class="image-preview">
+                        <button type="button" id="removeImageBtn" class="btn btn-danger btn-sm" style="margin-top: 10px;">移除图片</button>
+                    </div>
                 </div>
                 <button type="submit" class="btn btn-primary">保存</button>
             </form>
