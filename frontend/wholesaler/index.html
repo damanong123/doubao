@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>批发端 - 仪表盘</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>豆包管理平台 - 批发端</h1>
+            <div class="user-info">
+                <span id="wholesalerName">欢迎，批发端</span>
+                <div id="discountInfo" class="discount-info"></div>
+                <button id="logoutBtn" class="btn btn-secondary">退出登录</button>
+            </div>
+        </header>
+        
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="producers">生产端列表</button>
+            <button class="nav-btn" data-tab="orders">我的订单</button>
+        </nav>
+        
+        <main class="main">
+            <!-- 生产端列表面板 -->
+            <div id="producers-tab" class="tab-content active">
+                <div class="tab-header">
+                    <h2>生产端列表</h2>
+                </div>
+                
+                <div class="producer-list" id="producerList">
+                    <!-- 生产端列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+            
+            <!-- 订单管理面板 -->
+            <div id="orders-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>我的订单</h2>
+                </div>
+                
+                <div class="order-list">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>订单编号</th>
+                                <th>生产端</th>
+                                <th>产品名称</th>
+                                <th>数量（斤）</th>
+                                <th>单价（元/斤）</th>
+                                <th>总金额（元）</th>
+                                <th>送货地址</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody">
+                            <!-- 订单数据将通过JavaScript动态加载 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- 生产端详情模态框 -->
+    <div id="producerModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <h2 id="producerModalTitle">生产端详情</h2>
+            
+            <div class="producer-details" id="producerDetails">
+                <!-- 生产端详情将通过JavaScript动态加载 -->
+            </div>
+            
+            <div class="products-section">
+                <h3>产品列表</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>单价（元/斤）</th>
+                            <th>库存（斤）</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="producerProductTableBody">
+                        <!-- 产品数据将通过JavaScript动态加载 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 下单模态框 -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>下单</h2>
+            <form id="orderForm">
+                <input type="hidden" id="selectedProducerId">
+                <input type="hidden" id="selectedProductId">
+                
+                <div class="form-group">
+                    <label>生产端：</label>
+                    <span id="selectedProducerName"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label>产品：</label>
+                    <span id="selectedProductName"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label>单价：</label>
+                    <span id="selectedProductPrice"></span>
+                    <span id="discountApplied" style="color: #28a745; display: none;"> (已享9折优惠)</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderQuantity">购买数量（斤）：</label>
+                    <input type="number" id="orderQuantity" name="orderQuantity" required min="1" step="1">
+                    <small id="maxStockHint" style="color: #6c757d;"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deliveryAddress">送货地址：</label>
+                    <textarea id="deliveryAddress" name="deliveryAddress" required rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>总金额：</label>
+                    <span id="totalAmount" style="font-weight: bold; font-size: 18px; color: #28a745;">¥0.00</span>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">确认下单</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 支付模态框 -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>支付订单</h2>
+            
+            <div class="payment-details" id="paymentDetails">
+                <!-- 支付详情将通过JavaScript动态加载 -->
+            </div>
+            
+            <div class="form-group">
+                <label>支付方式：</label>
+                <div class="payment-methods">
+                    <label class="payment-method">
+                        <input type="radio" name="paymentMethod" value="alipay" checked>
+                        <span>支付宝</span>
+                    </label>
+                    <label class="payment-method">
+                        <input type="radio" name="paymentMethod" value="wechat">
+                        <span>微信支付</span>
+                    </label>
+                    <label class="payment-method">
+                        <input type="radio" name="paymentMethod" value="card">
+                        <span>银行卡</span>
+                    </label>
+                </div>
+            </div>
+            
+            <button id="confirmPaymentBtn" class="btn btn-primary btn-block">确认支付</button>
+        </div>
+    </div>
+    
+    <div id="message"></div>
+    <script src="script.js"></script>
+</body>
+</html>
