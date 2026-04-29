@@ -19,49 +19,338 @@ let orders = [];
 
 // 初始化示例数据
 function initSampleData() {
-  // 示例生产端用户
+  // 示例生产端用户1
   producers.push({
     id: 'p1',
     username: 'factory1',
     password: '123456',
     name: '第一豆包厂',
     contact: '13800138001',
-    address: '北京市朝阳区',
-    baseInventory: 100,
-    dailyProduction: 50,
+    address: '北京市朝阳区豆各庄路100号',
+    baseInventory: 200,
+    dailyProduction: 80,
     createdAt: new Date().toISOString()
   });
 
-  // 示例产品
+  // 示例生产端用户2
+  producers.push({
+    id: 'p2',
+    username: 'factory2',
+    password: '123456',
+    name: '老字号豆包坊',
+    contact: '13800138002',
+    address: '北京市西城区前门大街50号',
+    baseInventory: 150,
+    dailyProduction: 60,
+    createdAt: new Date().toISOString()
+  });
+
+  // 示例生产端用户3
+  producers.push({
+    id: 'p3',
+    username: 'factory3',
+    password: '123456',
+    name: '绿源豆包专业合作社',
+    contact: '13800138003',
+    address: '北京市通州区农业园区88号',
+    baseInventory: 300,
+    dailyProduction: 100,
+    createdAt: new Date().toISOString()
+  });
+
+  // 第一豆包厂的产品
   products.push({
     id: 'prod1',
     producerId: 'p1',
     name: '原味豆包',
     price: 3.0,
-    stock: 100,
+    stock: 150,
     dailyProduction: 50,
     createdAt: new Date().toISOString()
   });
 
-  // 示例材料
+  products.push({
+    id: 'prod2',
+    producerId: 'p1',
+    name: '红豆沙豆包',
+    price: 3.5,
+    stock: 80,
+    dailyProduction: 30,
+    createdAt: new Date().toISOString()
+  });
+
+  products.push({
+    id: 'prod3',
+    producerId: 'p1',
+    name: '枣泥豆包',
+    price: 3.8,
+    stock: 60,
+    dailyProduction: 20,
+    createdAt: new Date().toISOString()
+  });
+
+  // 老字号豆包坊的产品
+  products.push({
+    id: 'prod4',
+    producerId: 'p2',
+    name: '传统鲜肉豆包',
+    price: 4.0,
+    stock: 100,
+    dailyProduction: 40,
+    createdAt: new Date().toISOString()
+  });
+
+  products.push({
+    id: 'prod5',
+    producerId: 'p2',
+    name: '黑芝麻豆包',
+    price: 3.5,
+    stock: 70,
+    dailyProduction: 25,
+    createdAt: new Date().toISOString()
+  });
+
+  // 绿源豆包专业合作社的产品
+  products.push({
+    id: 'prod6',
+    producerId: 'p3',
+    name: '有机黄豆豆包',
+    price: 4.5,
+    stock: 200,
+    dailyProduction: 60,
+    createdAt: new Date().toISOString()
+  });
+
+  products.push({
+    id: 'prod7',
+    producerId: 'p3',
+    name: '绿豆沙豆包',
+    price: 3.8,
+    stock: 150,
+    dailyProduction: 50,
+    createdAt: new Date().toISOString()
+  });
+
+  products.push({
+    id: 'prod8',
+    producerId: 'p3',
+    name: '紫薯豆包',
+    price: 4.2,
+    stock: 100,
+    dailyProduction: 35,
+    createdAt: new Date().toISOString()
+  });
+
+  // 第一豆包厂的材料
   materials.push({
     id: 'mat1',
     producerId: 'p1',
-    name: '面粉',
+    name: '高筋面粉',
     quantity: 500,
     unit: 'kg',
     createdAt: new Date().toISOString()
   });
 
-  // 示例用户批发端用户
+  materials.push({
+    id: 'mat2',
+    producerId: 'p1',
+    name: '黄豆',
+    quantity: 300,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat3',
+    producerId: 'p1',
+    name: '红豆',
+    quantity: 150,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat4',
+    producerId: 'p1',
+    name: '红枣',
+    quantity: 100,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat5',
+    producerId: 'p1',
+    name: '白砂糖',
+    quantity: 200,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat6',
+    producerId: 'p1',
+    name: '酵母',
+    quantity: 50,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat7',
+    producerId: 'p1',
+    name: '食用油',
+    quantity: 80,
+    unit: 'L',
+    createdAt: new Date().toISOString()
+  });
+
+  // 老字号豆包坊的材料
+  materials.push({
+    id: 'mat8',
+    producerId: 'p2',
+    name: '特精面粉',
+    quantity: 400,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat9',
+    producerId: 'p2',
+    name: '新鲜猪肉',
+    quantity: 200,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat10',
+    producerId: 'p2',
+    name: '黑芝麻',
+    quantity: 80,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat11',
+    producerId: 'p2',
+    name: '花生',
+    quantity: 60,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat12',
+    producerId: 'p2',
+    name: '葱姜蒜',
+    quantity: 50,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  // 绿源豆包专业合作社的材料
+  materials.push({
+    id: 'mat13',
+    producerId: 'p3',
+    name: '有机面粉',
+    quantity: 600,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat14',
+    producerId: 'p3',
+    name: '有机黄豆',
+    quantity: 400,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat15',
+    producerId: 'p3',
+    name: '绿豆',
+    quantity: 250,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat16',
+    producerId: 'p3',
+    name: '紫薯',
+    quantity: 180,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat17',
+    producerId: 'p3',
+    name: '有机白砂糖',
+    quantity: 150,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  materials.push({
+    id: 'mat18',
+    producerId: 'p3',
+    name: '天然酵母',
+    quantity: 40,
+    unit: 'kg',
+    createdAt: new Date().toISOString()
+  });
+
+  // 示例批发端用户1（新用户，0单）
   wholesalers.push({
     id: 'w1',
     username: 'wholesaler1',
     password: '123456',
     name: '张三批发',
     contact: '13900139001',
-    address: '北京市海淀区',
+    address: '北京市海淀区中关村大街100号',
     orderCount: 0,
+    createdAt: new Date().toISOString()
+  });
+
+  // 示例批发端用户2（1单，即将享受折扣）
+  wholesalers.push({
+    id: 'w2',
+    username: 'wholesaler2',
+    password: '123456',
+    name: '李四食品配送',
+    contact: '13900139002',
+    address: '北京市丰台区新发地农产品批发市场A区28号',
+    orderCount: 1,
+    createdAt: new Date().toISOString()
+  });
+
+  // 示例批发端用户3（2单，已享受折扣）
+  wholesalers.push({
+    id: 'w3',
+    username: 'wholesaler3',
+    password: '123456',
+    name: '王五餐饮供应链',
+    contact: '13900139003',
+    address: '北京市朝阳区十八里店乡大洋路批发市场',
+    orderCount: 3,
+    createdAt: new Date().toISOString()
+  });
+
+  // 示例批发端用户4（老用户，多单）
+  wholesalers.push({
+    id: 'w4',
+    username: 'wholesaler4',
+    password: '123456',
+    name: '赵六早餐连锁配送',
+    contact: '13900139004',
+    address: '北京市东城区东四北大街150号',
+    orderCount: 5,
     createdAt: new Date().toISOString()
   });
 }
