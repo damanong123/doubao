@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生产端 - 仪表盘</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>豆包管理平台 - 生产端</h1>
+            <div class="user-info">
+                <span id="producerName">欢迎，生产端</span>
+                <button id="logoutBtn" class="btn btn-secondary">退出登录</button>
+            </div>
+        </header>
+        
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="products">产品管理</button>
+            <button class="nav-btn" data-tab="materials">材料管理</button>
+            <button class="nav-btn" data-tab="orders">订单管理</button>
+        </nav>
+        
+        <main class="main">
+            <!-- 产品管理面板 -->
+            <div id="products-tab" class="tab-content active">
+                <div class="tab-header">
+                    <h2>产品管理</h2>
+                    <button id="addProductBtn" class="btn btn-primary">添加产品</button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>今日产量</h3>
+                        <p id="dailyProduction">0 斤</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>总库存</h3>
+                        <p id="totalStock">0 斤</p>
+                    </div>
+                </div>
+                
+                <div class="product-list">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>产品名称</th>
+                                <th>单价（元/斤）</th>
+                                <th>库存（斤）</th>
+                                <th>日产量（斤）</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <!-- 产品数据将通过JavaScript动态加载 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 材料管理面板 -->
+            <div id="materials-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>材料管理</h2>
+                    <button id="addMaterialBtn" class="btn btn-primary">添加材料</button>
+                </div>
+                
+                <div class="material-list">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>材料名称</th>
+                                <th>数量</th>
+                                <th>单位</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="materialTableBody">
+                            <!-- 材料数据将通过JavaScript动态加载 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 订单管理面板 -->
+            <div id="orders-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>订单管理</h2>
+                </div>
+                
+                <div class="order-list">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>订单编号</th>
+                                <th>产品名称</th>
+                                <th>批发商</th>
+                                <th>数量（斤）</th>
+                                <th>单价（元/斤）</th>
+                                <th>总金额（元）</th>
+                                <th>送货地址</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody">
+                            <!-- 订单数据将通过JavaScript动态加载 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- 添加产品模态框 -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="productModalTitle">添加产品</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label for="productName">产品名称：</label>
+                    <input type="text" id="productName" name="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">单价（元/斤）：</label>
+                    <input type="number" id="productPrice" name="productPrice" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="productStock">库存（斤）：</label>
+                    <input type="number" id="productStock" name="productStock" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="productDailyProduction">日产量（斤）：</label>
+                    <input type="number" id="productDailyProduction" name="productDailyProduction" required min="0">
+                </div>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 添加材料模态框 -->
+    <div id="materialModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="materialModalTitle">添加材料</h2>
+            <form id="materialForm">
+                <input type="hidden" id="materialId">
+                <div class="form-group">
+                    <label for="materialName">材料名称：</label>
+                    <input type="text" id="materialName" name="materialName" required>
+                </div>
+                <div class="form-group">
+                    <label for="materialQuantity">数量：</label>
+                    <input type="number" id="materialQuantity" name="materialQuantity" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="materialUnit">单位：</label>
+                    <input type="text" id="materialUnit" name="materialUnit" required>
+                </div>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="message"></div>
+    <script src="script.js"></script>
+</body>
+</html>
